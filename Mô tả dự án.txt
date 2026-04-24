@@ -1,0 +1,82 @@
+1.Tổng quan hệ thống
+Hệ thống sử dụng vi điều khiển STM32 để:
+-Đọc thời gian thực từ DS3231
+-Hiển thị lên LCD I2C
+-Nhận input từ nút nhấn
+-Giao tiếp UART
+-Điều khiển LED cảnh báo (alarm)
+
+2. Thành phần phần cứng
+STT	Linh kiện	  Chức năng
+1	STM32F103C8T6	  Vi điều khiển trung tâm
+2	DS3231	Module    RTC
+3	LCD 16x2 I2C	  Hiển thị
+4	Button x3	  Điều khiển
+5	LED	          Báo alarm
+6	Điện trở	  Pull-up
+
+3. Sơ đồ kết nối
+3.1 DS3231 (I2C)
+
+DS3231	     STM32
+VCC	-->  3.3V
+GND	-->  GND
+SDA	-->  PB7
+SCL	-->  PB6
+
+3.2 LCD I2C
+
+LCD	     STM32
+VCC	-->  3.3V
+GND	-->  GND
+SDA	-->  PB7
+SCL	-->  PB6
+
+3.3 Button
+
+Button	-->  STM32
+DOWN	-->  PA0
+OK	-->  PA1
+UP	-->  PA2
+
+3.4 LED
+LED	-->  STM32
+Anode	-->  PC13
+AlarmLED-->  PC14
+
+3.5 HC06
+UART	STM32
+
+VCC	-->  3.3V
+GND	-->  GND
+TX	-->  PA9
+RX	-->  PA10
+Baudrate: 9600
+
+4. Nguyên lý hoạt động
+*Chế độ bình thường
+-DS3231 cung cấp thời gian
+-LCD hiển thị:
++Giờ
++Ngày tháng
++Nhiệt độ
+-UART gửi thời gian mỗi 1s
+
+*Chế độ chỉnh giờ
+-Nhấn nút OK → vào setting
+-UP/DOWN → tăng giảm
+-OK → chuyển field
+
+*Chế độ báo thức
+-Giữ nút OK → vào alarm
+-Cài giờ + phút
+-Khi trùng → bật LED PC14
+
+UART điều khiển
+Ký tự:	Chức năng
+C:	Set Clock
+A:	Set Alarm
+N:	Next
++:	Tăng
+-:	Giảm
+O:	OK
